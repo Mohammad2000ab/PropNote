@@ -17,6 +17,10 @@ jobs:
           channel: stable
       - run: flutter create --platforms=android --org com.abdollahi --project-name estate_notebook .
       - run: sed -i 's/android:label="[^"]*"/android:label="دفتر املاک"/' android/app/src/main/AndroidManifest.xml
+      - run: |
+          mkdir -p assets/fonts
+          curl -fL -o assets/fonts/Vazir-Regular.ttf https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Regular.ttf
+          curl -fL -o assets/fonts/Vazir-Bold.ttf https://raw.githubusercontent.com/rastikerdar/vazirmatn/master/fonts/ttf/Vazirmatn-Bold.ttf
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
