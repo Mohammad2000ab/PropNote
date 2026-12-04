@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 late Database db;
-typedef Row = Map<String, Object?>;
+typedef Rec = Map<String, Object?>;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,12 +31,12 @@ class F {
 class Spec {
   final String table;
   final List<F> fields;
-  final String Function(Row) title, sub;
+  final String Function(Rec) title, sub;
   final String? phone, region;
   Spec(this.table, this.fields, this.title, this.sub, {this.phone, this.region});
 }
 
-String v(Row r, String k) => (r[k] ?? '').toString();
+String v(Rec r, String k) => (r[k] ?? '').toString();
 
 final propSpec = Spec(
   'props',
@@ -120,7 +120,7 @@ class ListTab extends StatefulWidget {
 }
 
 class _ListTabState extends State<ListTab> {
-  List<Row> rows = [];
+  List<Rec> rows = [];
   String q = '';
   String? reg;
 
@@ -135,7 +135,7 @@ class _ListTabState extends State<ListTab> {
     if (mounted) setState(() => rows = r);
   }
 
-  Future<void> edit([Row? row]) async {
+  Future<void> edit([Rec? row]) async {
     final s = widget.s;
     final c = <String, TextEditingController>{
       for (final f in s.fields) f.k: TextEditingController(text: row == null ? '' : v(row, f.k))
@@ -190,7 +190,7 @@ class _ListTabState extends State<ListTab> {
     load();
   }
 
-  Future<void> remove(Row r) async {
+  Future<void> remove(Rec r) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
